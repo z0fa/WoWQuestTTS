@@ -1,7 +1,7 @@
-local __namespace, __module = ...
+local __name, __exports = ...
 local GameSettings = _G["Settings"]
-local Addon = __module.Addon --- @class Addon
-local Array = __module.Array --- @class Array
+local Addon = __exports.Addon --- @class Addon
+local Array = __exports.Array --- @class Array
 local onLoad = Addon.onLoad
 local useSavedVariable = Addon.useSavedVariable
 
@@ -72,9 +72,7 @@ onLoad(
       return toRet
     end
 
-    local category, layout = GameSettings.RegisterVerticalLayoutCategory(
-      __namespace
-    )
+    local category, layout = GameSettings.RegisterVerticalLayoutCategory(__name)
     module.CATEGORY_ID = category:GetID()
 
     local readTitle = proxySetting(
@@ -171,4 +169,4 @@ onLoad(
   end
 )
 
-__module.Settings = module
+__exports.Settings = module

@@ -1,14 +1,14 @@
-local __namespace, __module = ...
-local Reactivity = __module.Reactivity --- @class Reactivity
-local Addon = __module.Addon --- @class Addon
-local Settings = __module.Settings --- @class Settings
+local __name, __exports = ...
+local Reactivity = __exports.Reactivity --- @class Reactivity
+local Addon = __exports.Addon --- @class Addon
+local Settings = __exports.Settings --- @class Settings
 local watch = Reactivity.watch
 local onLoad = Addon.onLoad
 local useHook = Addon.useHook
 
 onLoad(
   function()
-    local Main = __module.Main
+    local Main = __exports.Main
     local isPlaying = Main.getState().isPlaying
 
     local source = "gossip"

@@ -1,10 +1,10 @@
-local __namespace, __module = ...
-local Array = __module.Array --- @class Array
-local Reactivity = __module.Reactivity --- @class Reactivity
-local Addon = __module.Addon --- @class Addon
-local CrossExp = __module.CrossExp --- @class CrossExp
-local Store = __module.Store --- @class Store
-local Settings = __module.Settings --- @class Settings
+local __name, __exports = ...
+local Array = __exports.Array --- @class Array
+local Reactivity = __exports.Reactivity --- @class Reactivity
+local Addon = __exports.Addon --- @class Addon
+local CrossExp = __exports.CrossExp --- @class CrossExp
+local Store = __exports.Store --- @class Store
+local Settings = __exports.Settings --- @class Settings
 local ref = Reactivity.ref
 local watch = Reactivity.watch
 local onInit = Addon.onInit
@@ -26,7 +26,7 @@ local speechQueue = {} -- queue of text segments, segment is structured as { tex
 onInit(
   function()
     QuestTTSAddon = {}
-    QuestTTSAddon.name = __namespace
+    QuestTTSAddon.name = __name
 
     QuestTTSAddon.keybindReadQuest = function(...)
       module.ttsToggle()
@@ -428,4 +428,4 @@ function module.getState()
   return { isPlaying = isPlaying }
 end
 
-__module.Main = module
+__exports.Main = module

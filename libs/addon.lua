@@ -1,6 +1,6 @@
-local __namespace, __module = ...
-local Array = __module.Array --- @class Array
-local Reactivity = __module.Reactivity --- @class Reactivity
+local __name, __exports = ...
+local Array = __exports.Array --- @class Array
+local Reactivity = __exports.Reactivity --- @class Reactivity
 local ref = Reactivity.ref
 local watch = Reactivity.watch
 
@@ -25,7 +25,7 @@ local listeners = {} --- @type table<WowEvent, Array>
 --- @return SavedVariableRef
 function module.useSavedVariable(varName, defaultValue, perCharacter)
   local scope = perCharacter and "Character" or "Global"
-  local globalName = __namespace .. scope .. "DB"
+  local globalName = __name .. scope .. "DB"
   local state = ref(defaultValue)
 
   local toRet = setmetatable(
@@ -238,7 +238,7 @@ end
 --- comment
 --- @param msg any
 function module.print(msg)
-  print("|cffff8000" .. __namespace .. ": |r" .. tostring(msg))
+  print("|cffff8000" .. __name .. ": |r" .. tostring(msg))
 end
 
 --- comment
@@ -292,7 +292,7 @@ frame:SetScript(
 
 module.useEvent(
   function(context, eventName, addonName)
-    if addonName == __namespace then
+    if addonName == __name then
       onLoadHooks:forEach(
         function(fn)
           fn()
@@ -333,12 +333,12 @@ module.onLoad(
   function()
     local settingsVersion = tonumber(
       C_AddOns.GetAddOnMetadata(
-        __namespace, "X-Settings-Version"
+        __name, "X-Settings-Version"
       )
     )
 
-    local globalKey = __namespace .. "Global" .. "DB"
-    local characterKey = __namespace .. "Character" .. "DB"
+    local globalKey = __name .. "Global" .. "DB"
+    local characterKey = __name .. "Character" .. "DB"
 
     local globalVersion = (_G[globalKey] or {}).__version or 0
     local characterVersion = (_G[characterKey] or {}).__version or 0
@@ -361,4 +361,4 @@ module.isCata = WOW_PROJECT_ID == WOW_PROJECT_CATACLYSM_CLASSIC
 module.isMoP = WOW_PROJECT_ID == WOW_PROJECT_MISTS_CLASSIC
 module.isForever = WOW_PROJECT_ID == WOW_PROJECT_CAMELOT
 
-__module.Addon = module
+__exports.Addon = module

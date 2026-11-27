@@ -1,5 +1,5 @@
-local __namespace, __module = ...
-local Array = __module.Array --- @class Array
+local __name, __exports = ...
+local Array = __exports.Array --- @class Array
 
 local module = {} --- @class Reactivity
 
@@ -114,4 +114,4 @@ function module.watch(source, callbackFn, options)
   end
 end
 
-__module.Reactivity = module
+__exports.Reactivity = module

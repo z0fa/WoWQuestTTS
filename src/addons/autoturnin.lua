@@ -1,6 +1,6 @@
-local __namespace, __module = ...
-local Addon = __module.Addon --- @class Addon
-local Settings = __module.Settings --- @class Settings
+local __name, __exports = ...
+local Addon = __exports.Addon --- @class Addon
+local Settings = __exports.Settings --- @class Settings
 local onLoad = Addon.onLoad
 local useHook = Addon.useHook
 

@@ -1,4 +1,4 @@
-local __namespace, __module = ...
+local __name, __exports = ...
 
 local module = {} --- @class Array
 
@@ -353,4 +353,4 @@ end
 function module:values()
 end
 
-__module.Array = module
+__exports.Array = module

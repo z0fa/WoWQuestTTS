@@ -1,6 +1,6 @@
-local __namespace, __module = ...
-local Addon = __module.Addon --- @class Addon
-local Array = __module.Array --- @class Array
+local __name, __exports = ...
+local Addon = __exports.Addon --- @class Addon
+local Array = __exports.Array --- @class Array
 
 local module = {} --- @class CrossExp
 
@@ -64,4 +64,4 @@ function module.initPlayButton(buttons, factory)
   end
 end
 
-__module.CrossExp = module
+__exports.CrossExp = module
