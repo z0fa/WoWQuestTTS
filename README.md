@@ -46,6 +46,5 @@ This may happen if the Windows TTS process is not active. Opening the "Speech" s
 
 - Demo: https://youtu.be/2d9iuRfHpEk
 - Project on Curse: https://www.curseforge.com/wow/addons/questtts
-- Project on Wago: https://addons.wago.io/addons/questtts
 - Project on GitHub: https://github.com/z0fa/WoWQuestTTS
 - Donate: https://paypal.me/z0fa
